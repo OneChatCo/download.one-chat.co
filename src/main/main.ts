@@ -81,7 +81,7 @@ function createWindow() {
 		const idx = state.findIndex((t) => t.id === activeId);
 		scheduleSave(
 			state.map((t) => ({ url: t.url })),
-			idx < 0 ? 0 : idx
+			idx < 0 ? 0 : idx,
 		);
 
 		// Update Discord RPC with current tab state
@@ -114,7 +114,7 @@ function createWindow() {
 			const idx = state.findIndex((t) => t.isActive);
 			scheduleSave(
 				state.map((t) => ({ url: t.url })),
-				idx < 0 ? 0 : idx
+				idx < 0 ? 0 : idx,
 			);
 
 			restoring = false;
@@ -157,10 +157,10 @@ function createWindow() {
 				async (id) => {
 					switch (id) {
 						case "n-home":
-							await tabs.newTab("https://app.one-chat.co");
+							await tabs.newTab("https://dashboard.onech.at");
 							break;
 						case "n-revolt":
-							await tabs.newTab("https://revolt.onech.at");
+							await tabs.newTab("https://workers.onech.at");
 							break;
 						case "n-telegram":
 							await tabs.newTab("https://web.telegram.org");
@@ -168,9 +168,9 @@ function createWindow() {
 					}
 					tabs.pushState();
 				},
-				{ anchor: anchorScreen }
+				{ anchor: anchorScreen },
 			);
-		}
+		},
 	);
 
 	ipcMain.handle("tabs:activate", (_e, id: number) => tabs.activate(id));

@@ -1,4 +1,4 @@
-const APP_ORIGIN = "https://app.one-chat.co";
+const APP_ORIGIN = "https://dashboard.onech.at/";
 
 const tabsEl = document.getElementById("tabs") as HTMLDivElement;
 const newTabEl = document.getElementById("newTab") as HTMLDivElement;
@@ -189,8 +189,8 @@ function normalizeInput(input: string): string {
 		const u = new URL(s.includes("://") ? s : "https://" + s);
 		return u.toString();
 	} catch {
-		// treat as path within app.one-chat.co
-		return "https://app.one-chat.co" + (s.startsWith("/") ? s : "/" + s);
+		// treat as path within dashboard.onech.at
+		return "https://dashboard.onech.at" + (s.startsWith("/") ? s : "/" + s);
 	}
 }
 
